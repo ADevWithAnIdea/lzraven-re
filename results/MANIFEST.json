@@ -1,0 +1,207 @@
+{
+  "description": "SHA-256 evidence manifest for clean-room LZRAVEN (0xD05) & pbzm RE archive",
+  "macos_oracle": "macOS 27.3 (26C5035r) public <compression.h> COMPRESSION_LZRAVEN (0xD05)",
+  "apple_binaries_inspected": 0,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 96,
+      "sha256": "f8ac9da9e790719b8ab4fa46e0d6e4b9e997077df89e15d14f71ced6c1376c60"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "bytes": 5112,
+      "sha256": "67ca3122bf34b93c5ce820252dc14e44b49f4d9f142e9f5b2acde4e599b11529"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8203,
+      "sha256": "b615b78669a54db8ec2014e355063e1cfd9f40ed9224d085e36fb72669cabf3a"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 3556,
+      "sha256": "ad241a1d98d5d422e3bcaf59eb77f45b963e25495925a85dee1ac78a3dd202bf"
+    },
+    {
+      "path": "docs/FORMAT.md",
+      "bytes": 12824,
+      "sha256": "21e22b0dfc7249b50eaaaa9e4032364602d45dd0c5b5ff579cc77cfd6c556175"
+    },
+    {
+      "path": "experiments/stage0_header.py",
+      "bytes": 3595,
+      "sha256": "8e07db96f66bf3d29e69e3c0e0dff3d9d056d6859e4ff915e8e055bd439aeb15"
+    },
+    {
+      "path": "experiments/stage1_blocks_and_rans_init.py",
+      "bytes": 3417,
+      "sha256": "bc59c184c5fb01ae094df1da3db03b9fa48351bd6064039c7ed56c637a4f3c5a"
+    },
+    {
+      "path": "experiments/stage1b_payload_anatomy.py",
+      "bytes": 2671,
+      "sha256": "7f7fc8605013a2d6f56ad751b18617004b9f202a749bdc6cda7b89e991181e0d"
+    },
+    {
+      "path": "experiments/stage1c_block_header_bits.py",
+      "bytes": 2601,
+      "sha256": "e7fae856d6db753854e10ac3958c5577cb956b03e5d153cd37921213349f0af9"
+    },
+    {
+      "path": "experiments/stage1d_init_states.py",
+      "bytes": 3277,
+      "sha256": "8acd02223558f79baa5397891cc1428743898186977ac6a235504423598c76a8"
+    },
+    {
+      "path": "experiments/stage2a_rans_init_verify.py",
+      "bytes": 2530,
+      "sha256": "ce31fab94be3c3d7fbf05f8cff2cdd9e99c8df23916f9ba342808833025520ed"
+    },
+    {
+      "path": "experiments/stage2b_cdf_probe.py",
+      "bytes": 7168,
+      "sha256": "7952de329a9ae7447c60762cc80250c1e971d11609dadcbc18e41aecff335b38"
+    },
+    {
+      "path": "experiments/stage2c_extract_cdfs_and_adaptation.py",
+      "bytes": 6711,
+      "sha256": "bedce284f2177b243f2bb9e8eaaec5748d16d40ab2551dba8160724cba7fbdd8"
+    },
+    {
+      "path": "experiments/stage2d_extract_command_cdfs_and_adaptation.py",
+      "bytes": 13262,
+      "sha256": "3f954450ae5bf0029ee0006baa4eeb997db91e89c970892016ea487462045de7"
+    },
+    {
+      "path": "experiments/stage2e_cdfs_and_adapt.py",
+      "bytes": 9573,
+      "sha256": "c4664f7b14ff52cf66fa1581f6782a59ee4e4552218764d8d78d18bd3d5fa9d5"
+    },
+    {
+      "path": "experiments/stage3a_distances_and_reps.py",
+      "bytes": 8370,
+      "sha256": "7b24028a7172374a2aeaad485f2a7ae8cc3551c8ca78148c2c1f99b28d7380b1"
+    },
+    {
+      "path": "experiments/stage3b_adapt_dist_rep.py",
+      "bytes": 11875,
+      "sha256": "1b5d76b78d5ce03c8d8cc0578b62c407590589621c501da60f0098533a8ab9b9"
+    },
+    {
+      "path": "experiments/stage3c_literals_and_contexts.py",
+      "bytes": 13076,
+      "sha256": "08b87a382c3ccda397d08c1ae70d0a99163cacf149cd80c4dee774b295cc0919"
+    },
+    {
+      "path": "experiments/stage3d_literals_and_all62.py",
+      "bytes": 12890,
+      "sha256": "0f5c20b2d7536cc4bdac74457091042000d018f85f0abfb4122dc9ad421a7289"
+    },
+    {
+      "path": "experiments/stage3e_literal_and_62_exact.py",
+      "bytes": 15559,
+      "sha256": "09aeda380bf4a07eba48969149730c756936d1ca2c9c4cd3df98467510f87798"
+    },
+    {
+      "path": "experiments/stage3f_62_and_matched.py",
+      "bytes": 14622,
+      "sha256": "92a59a3b51890130cacd30d4e5ddf703afe4c24bff4580efb0e128f90e718702"
+    },
+    {
+      "path": "experiments/stage3g_matched_and_depths.py",
+      "bytes": 7611,
+      "sha256": "61468a93f10076afa78972529261d0d6f255f4698b7f91fbbbb2cc6140c14d8f"
+    },
+    {
+      "path": "experiments/stage3h_literal_depths.py",
+      "bytes": 6772,
+      "sha256": "3aef5cc5053b91c42d207c6cc30482713e14d4703d5ea6d7370b85b8c1f2f7d9"
+    },
+    {
+      "path": "experiments/stage3i_exact_512_literals.py",
+      "bytes": 13072,
+      "sha256": "ef63e0d91b561ba3808505cfa0dbbcce51fc73d92fce52430840d8b2b3e3a85d"
+    },
+    {
+      "path": "experiments/stage3j_matched_depths_verify.py",
+      "bytes": 8789,
+      "sha256": "e350181e09fb8f857df9ed63f6d653041b1dec46ddebf1da15d00abeee24a98e"
+    },
+    {
+      "path": "experiments/stage3k_d123_check.py",
+      "bytes": 23714,
+      "sha256": "d2bcc642998aae23b8dc2afc7c8eb2bf8e0c357b100e3fb2fa35452e10b51964"
+    },
+    {
+      "path": "experiments/stage3l_learn_dfa.py",
+      "bytes": 26897,
+      "sha256": "b4099231a1ec897306560886cca6844e7e14ac4defde1c443966a2491ea9d561"
+    },
+    {
+      "path": "experiments/stage3m_verify_decoder_vs_oracle.py",
+      "bytes": 11522,
+      "sha256": "7342c5cfe122442b09aff90979a185f72fe70a22613382f884b93318747fe5c0"
+    },
+    {
+      "path": "experiments/stage4a_bcj_filters.py",
+      "bytes": 9208,
+      "sha256": "7fed0825864d4130945d73790d6dfcd455fba306ac339456668731054b46cbb7"
+    },
+    {
+      "path": "experiments/stage4b_bcj_exact_spec.py",
+      "bytes": 9460,
+      "sha256": "73e2b29a816fae256b054d05cc1ea5a697f5b642d25ead2a2fd24bfd904078dd"
+    },
+    {
+      "path": "experiments/stage4c_bcj_verify_real.py",
+      "bytes": 13633,
+      "sha256": "fef487da5654ca7e405cde5ec9215e1cf2ab0fdb73ae0de621c6cc25bfb9e932"
+    },
+    {
+      "path": "experiments/stage4d_edge_cases_and_pbzm.py",
+      "bytes": 4390,
+      "sha256": "68b73a7d9e84e569417a0ffb1d45164341d7ac2c1b45f7b38b5d2937ce259e07"
+    },
+    {
+      "path": "experiments/stage7_ota_pbzm_e2e.py",
+      "bytes": 14203,
+      "sha256": "84bc6f6fcdb0b3343daaeb88c076b7b4b3879bcf16bae06f9d8aedd4ca82df64"
+    },
+    {
+      "path": "oracle/oracle.c",
+      "bytes": 1226,
+      "sha256": "0f8714c489838bfade47fb349e09cb3cd393d535e3c6041b7dfb2bda80c5b219"
+    },
+    {
+      "path": "oracle/oracle.py",
+      "bytes": 2433,
+      "sha256": "cfb7cac68534946c4006ccb06c302f0b583ebcc9bd0a169c3a19488c5ac69441"
+    },
+    {
+      "path": "oracle/rans_craft.py",
+      "bytes": 3789,
+      "sha256": "a7bdff427c693ed477d5d4de4366123d08fcabbf62ec87c8310d71bc5bece078"
+    },
+    {
+      "path": "results/stage0_header.json",
+      "bytes": 6392,
+      "sha256": "16b361b2021590524027c85b3e74098a694dab72bb6ba1f93c92bcbbcc983a94"
+    },
+    {
+      "path": "results/stage3_dfa.json",
+      "bytes": 4542,
+      "sha256": "43a56524ba63e23c3d46dfb99c9ca0fd1e0c70f32e7d33ffb4c5868ea3bd010e"
+    },
+    {
+      "path": "results/stage7_ota_pbzm_e2e.json",
+      "bytes": 2231,
+      "sha256": "471bb6bfec01569756e46fa9140fd267fcb956df71d1759fe6397114d59f97a0"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "ota_url": "https://updates.cdn-apple.com/2026FallFCS/4f6f8d37-5331-4804-ac1c-7d5c26c2a8b4/com_apple_MobileAsset_MacSoftwareUpdate/0c9d0b6968cd148c7b2ce8bf7e554e47e09d4d38.zip",
+  "payload_000": {
+    "compressed_bytes": 1170924,
+    "decompressed_bytes": 25721335,
+    "chunks": [
+      {
+        "index": 0,
+        "unc": 8388608,
+        "comp": 412428,
+        "codec": "lzraven"
+      },
+      {
+        "index": 1,
+        "unc": 8388608,
+        "comp": 333732,
+        "codec": "lzraven"
+      },
+      {
+        "index": 2,
+        "unc": 8388608,
+        "comp": 399628,
+        "codec": "lzraven"
+      },
+      {
+        "index": 3,
+        "unc": 555511,
+        "comp": 25060,
+        "codec": "lzraven"
+      }
+    ],
+    "decompressed_sha256": "ad575ca799f58aac3d74b06c4ee2272881e7917e37129b50bed77e7288bbbd1b",
+    "apple_oracle_byte_exact_parity": true
+  },
+  "aid48_extraction": {
+    "chunks_decompressed_and_verified": [
+      {
+        "payload": "payload.026",
+        "chunk_index": 6,
+        "comp_bytes": 2500672,
+        "unc_bytes": 8388608,
+        "apple_oracle_parity": true
+      },
+      {
+        "payload": "payload.000",
+        "chunk_index": 1,
+        "comp_bytes": 333732,
+        "unc_bytes": 8388608,
+        "apple_oracle_parity": true
+      },
+      {
+        "payload": "payload.025",
+        "chunk_index": 12,
+        "comp_bytes": 918716,
+        "unc_bytes": 8388608,
+        "apple_oracle_parity": true
+      }
+    ],
+    "extracted_file_count": 4,
+    "compiled_hashes": {
+      "AID48.json": {
+        "sha256": "5e85271a942dca1b3dda60d7b200de8fe8b802a760b145c01fa8ca9aadf69ec4",
+        "expected": "5e85271a942dca1b3dda60d7b200de8fe8b802a760b145c01fa8ca9aadf69ec4",
+        "match": true
+      },
+      "AID48_spk0.json": {
+        "sha256": "8b6e1c6eb959729c275c01aa9ba4645bd5d0e8f39ca91415d3cb44bb29dc0dbe",
+        "expected": "8b6e1c6eb959729c275c01aa9ba4645bd5d0e8f39ca91415d3cb44bb29dc0dbe",
+        "match": true
+      },
+      "AID48_spk3.json": {
+        "sha256": "9482d830bbeeb5b8456e3621a183b0c4a64125f9d903c9fb76fb3f7d7b06adde",
+        "expected": "9482d830bbeeb5b8456e3621a183b0c4a64125f9d903c9fb76fb3f7d7b06adde",
+        "match": true
+      }
+    }
+  }
+}

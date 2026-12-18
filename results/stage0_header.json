@@ -1,0 +1,291 @@
+{
+  "encode_scratch_size": 10907568,
+  "decode_scratch_size": 35424,
+  "size_sweep": [
+    {
+      "src_len": 0,
+      "comp_len": 12,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 1,
+      "comp_len": 17,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 2,
+      "comp_len": 18,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 16,
+      "comp_len": 32,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 63,
+      "comp_len": 79,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 64,
+      "comp_len": 60,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 65,
+      "comp_len": 60,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 1024,
+      "comp_len": 64,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 32768,
+      "comp_len": 92,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 65535,
+      "comp_len": 100,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 65536,
+      "comp_len": 100,
+      "magic": "0xecca002b",
+      "params": "0x00000000",
+      "idx": 0,
+      "quantized_size": 65536,
+      "expected_idx": 0,
+      "match_formula": true
+    },
+    {
+      "src_len": 65537,
+      "comp_len": 100,
+      "magic": "0xecca002b",
+      "params": "0x04000000",
+      "idx": 1,
+      "quantized_size": 81920,
+      "expected_idx": 1,
+      "match_formula": true
+    },
+    {
+      "src_len": 81920,
+      "comp_len": 100,
+      "magic": "0xecca002b",
+      "params": "0x04000000",
+      "idx": 1,
+      "quantized_size": 81920,
+      "expected_idx": 1,
+      "match_formula": true
+    },
+    {
+      "src_len": 81921,
+      "comp_len": 100,
+      "magic": "0xecca002b",
+      "params": "0x08000000",
+      "idx": 2,
+      "quantized_size": 98304,
+      "expected_idx": 2,
+      "match_formula": true
+    },
+    {
+      "src_len": 98304,
+      "comp_len": 104,
+      "magic": "0xecca002b",
+      "params": "0x08000000",
+      "idx": 2,
+      "quantized_size": 98304,
+      "expected_idx": 2,
+      "match_formula": true
+    },
+    {
+      "src_len": 98305,
+      "comp_len": 104,
+      "magic": "0xecca002b",
+      "params": "0x0c000000",
+      "idx": 3,
+      "quantized_size": 114688,
+      "expected_idx": 3,
+      "match_formula": true
+    },
+    {
+      "src_len": 114688,
+      "comp_len": 104,
+      "magic": "0xecca002b",
+      "params": "0x0c000000",
+      "idx": 3,
+      "quantized_size": 114688,
+      "expected_idx": 3,
+      "match_formula": true
+    },
+    {
+      "src_len": 114689,
+      "comp_len": 104,
+      "magic": "0xecca002b",
+      "params": "0x10000000",
+      "idx": 4,
+      "quantized_size": 131072,
+      "expected_idx": 4,
+      "match_formula": true
+    },
+    {
+      "src_len": 131072,
+      "comp_len": 104,
+      "magic": "0xecca002b",
+      "params": "0x10000000",
+      "idx": 4,
+      "quantized_size": 131072,
+      "expected_idx": 4,
+      "match_formula": true
+    },
+    {
+      "src_len": 131073,
+      "comp_len": 104,
+      "magic": "0xecca002b",
+      "params": "0x14000000",
+      "idx": 5,
+      "quantized_size": 163840,
+      "expected_idx": 5,
+      "match_formula": true
+    },
+    {
+      "src_len": 262144,
+      "comp_len": 108,
+      "magic": "0xecca002b",
+      "params": "0x20000000",
+      "idx": 8,
+      "quantized_size": 262144,
+      "expected_idx": 8,
+      "match_formula": true
+    },
+    {
+      "src_len": 524288,
+      "comp_len": 116,
+      "magic": "0xecca002b",
+      "params": "0x30000000",
+      "idx": 12,
+      "quantized_size": 524288,
+      "expected_idx": 12,
+      "match_formula": true
+    },
+    {
+      "src_len": 524289,
+      "comp_len": 121,
+      "magic": "0xecca002b",
+      "params": "0x34000000",
+      "idx": 13,
+      "quantized_size": 655360,
+      "expected_idx": 13,
+      "match_formula": true
+    },
+    {
+      "src_len": 1048576,
+      "comp_len": 196,
+      "magic": "0xecca002b",
+      "params": "0x40000000",
+      "idx": 16,
+      "quantized_size": 1048576,
+      "expected_idx": 16,
+      "match_formula": true
+    },
+    {
+      "src_len": 4194304,
+      "comp_len": 556,
+      "magic": "0xecca002b",
+      "params": "0x60000000",
+      "idx": 24,
+      "quantized_size": 4194304,
+      "expected_idx": 24,
+      "match_formula": true
+    },
+    {
+      "src_len": 8388608,
+      "comp_len": 1036,
+      "magic": "0xecca002b",
+      "params": "0x70000000",
+      "idx": 28,
+      "quantized_size": 8388608,
+      "expected_idx": 28,
+      "match_formula": true
+    },
+    {
+      "src_len": 8388609,
+      "comp_len": 1041,
+      "magic": "0xecca002b",
+      "params": "0x74000000",
+      "idx": 29,
+      "quantized_size": 10485760,
+      "expected_idx": 29,
+      "match_formula": true
+    },
+    {
+      "src_len": 16777216,
+      "comp_len": 1996,
+      "magic": "0xecca002b",
+      "params": "0x80000000",
+      "idx": 32,
+      "quantized_size": 16777216,
+      "expected_idx": 32,
+      "match_formula": true
+    }
+  ],
+  "decoder_validation": {
+    "bad_magic_rejected": true,
+    "all_26_low_param_bits_rejected": true,
+    "all_64_dict_indices_accepted": true
+  }
+}
