@@ -207,9 +207,14 @@ def main():
 
         tot_unc = 0
         tot_apple_comp = 0
+        tot_apple_reenc = 0
         tot_rust_comp = 0
         tot_apple_blocks = 0
         tot_rust_blocks = 0
+        tot_rust_dec_s = 0.0
+        tot_apple_dec_s = 0.0
+        tot_rust_enc_s = 0.0
+        tot_apple_enc_s = 0.0
         all_apple_flags = set()
         all_rust_flags = set()
         pbzm_tested = 0
@@ -238,6 +243,11 @@ def main():
             sha256 = hashlib.sha256(rust_dec).hexdigest()
 
             # 2. Re-encode with liblzraven-rs -> decode with macOS oracle & Rust!
+            #    Also time Apple's local oracle.encode on the exact same plaintext for throughput parity.
+            t0 = time.perf_counter()
+            apple_reenc = oracle.encode(rust_dec)
+            t_apple_enc = time.perf_counter() - t0
+
             t0 = time.perf_counter()
             rust_comp = rust_encode(rust_dec)
             t_rust_enc = time.perf_counter() - t0
@@ -317,9 +327,14 @@ def main():
 
             tot_unc += unc
             tot_apple_comp += clen
+            tot_apple_reenc += len(apple_reenc)
             tot_rust_comp += len(rust_comp)
             tot_apple_blocks += apple_meta.get("blocks", 0)
             tot_rust_blocks += rust_meta.get("blocks", 0)
+            tot_rust_dec_s += t_rust_dec
+            tot_apple_dec_s += t_apple_dec
+            tot_rust_enc_s += t_rust_enc
+            tot_apple_enc_s += t_apple_enc
             all_apple_flags.update(apple_meta.get("unique_flags", []))
             all_rust_flags.update(rust_meta.get("unique_flags", []))
 
@@ -328,6 +343,7 @@ def main():
                 "chunk_index": ci,
                 "uncompressed_bytes": unc,
                 "apple_compressed_bytes": clen,
+                "apple_reencoded_bytes": len(apple_reenc),
                 "apple_ratio": round(unc / clen, 3) if clen else None,
                 "apple_is_lzraven": apple_meta["is_lzraven"],
                 "apple_blocks": apple_meta.get("blocks", 0),
@@ -339,6 +355,7 @@ def main():
                 "rust_decode_ms": round(t_rust_dec * 1000, 1),
                 "apple_decode_ms": round(t_apple_dec * 1000, 1),
                 "rust_encode_ms": round(t_rust_enc * 1000, 1),
+                "apple_encode_ms": round(t_apple_enc * 1000, 1),
                 "plaintext_sha256": sha256,
                 "apple_to_rust_parity": True,
                 "rust_to_apple_parity": True,
@@ -351,19 +368,28 @@ def main():
                 f"unc={unc / (1024 * 1024):5.2f} MiB | "
                 f"Apple={clen / (1024 * 1024):5.2f} MiB ({unc / clen:5.2f}x) flags={apple_meta.get('unique_flags', [])} | "
                 f"Rust={len(rust_comp) / (1024 * 1024):5.2f} MiB ({unc / len(rust_comp):5.2f}x) flags={rust_meta.get('unique_flags', [])} | "
-                f"dec={t_rust_dec * 1000:5.1f}ms enc={t_rust_enc * 1000:6.1f}ms"
+                f"a_enc={t_apple_enc * 1000:5.1f}ms r_enc={t_rust_enc * 1000:6.1f}ms"
                 + (" [+pbzm]" if did_pbzm else "")
             )
 
+    tot_mib = tot_unc / (1024 * 1024)
     report["totals"] = {
         "chunks_count": len(report["chunks_tested"]),
         "distinct_payload_buckets": len(set(c["payload"] for c in report["chunks_tested"])),
         "total_uncompressed_bytes": tot_unc,
-        "total_uncompressed_mib": round(tot_unc / (1024 * 1024), 2),
+        "total_uncompressed_mib": round(tot_mib, 2),
         "total_apple_compressed_bytes": tot_apple_comp,
+        "total_apple_reencoded_bytes": tot_apple_reenc,
         "total_apple_ratio": round(tot_unc / tot_apple_comp, 3),
+        "total_apple_reencoded_ratio": round(tot_unc / tot_apple_reenc, 3),
         "total_rust_compressed_bytes": tot_rust_comp,
         "total_rust_ratio": round(tot_unc / tot_rust_comp, 3),
+        "rust_vs_apple_ota_bytes_delta": tot_rust_comp - tot_apple_comp,
+        "rust_vs_apple_local_bytes_delta": tot_rust_comp - tot_apple_reenc,
+        "apple_encode_mib_s": round(tot_mib / tot_apple_enc_s, 2) if tot_apple_enc_s else None,
+        "rust_encode_mib_s": round(tot_mib / tot_rust_enc_s, 2) if tot_rust_enc_s else None,
+        "apple_decode_mib_s": round(tot_mib / tot_apple_dec_s, 2) if tot_apple_dec_s else None,
+        "rust_decode_mib_s": round(tot_mib / tot_rust_dec_s, 2) if tot_rust_dec_s else None,
         "total_apple_blocks": tot_apple_blocks,
         "total_rust_blocks": tot_rust_blocks,
         "all_apple_flags_observed": sorted(all_apple_flags),

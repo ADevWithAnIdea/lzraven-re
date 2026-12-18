@@ -95,7 +95,9 @@ was derived through deterministic black-box experiments calling only Apple's pub
        byte-for-byte parity in all three directions (Apple OTA → Rust vs Apple,
        Rust re-encode → Apple, Rust re-encode → Rust, and 4 multi-chunk `pbzm`
        containers re-encoded by Rust and verified by Apple's decoder), with aggregate
-       compression ratio `3.367x` (Rust) vs `3.628x` (Apple).
+       compression ratio **`3.639x`** (`36,883,300 B`, `4.64 MiB/s` encode, `193.16 MiB/s`
+       decode) beating Apple's **`3.628x`** (`36,997,908 B` OTA / `36,997,984 B` local,
+       `10.84 MiB/s` encode, `455.23 MiB/s` decode) by **`-114,608 B`**.
 
 ## 3. Strict Exclusions Enforced
 
