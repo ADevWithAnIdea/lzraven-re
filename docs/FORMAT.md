@@ -343,3 +343,100 @@ Repeated chunk records until EOF:
   0's header at offset `0x08`), an HTTP-Range consumer can probe the leading YAA path
   of an 8 MiB `pbzm` chunk by fetching only `12 + block0_payload_size` bytes and
   running `decode_prefix()`.
+
+---
+
+## 8. Encoder & Forward/Inverse Symmetry
+
+Verified bidirectionally against macOS 27.3 `compression_decode_buffer(..., 0xD05)`
+across 5,000+ synthetic/fuzzed/local inputs and 128 MiB of real macOS 27.3 OTA payloads
+(`results/stage8_ota_100mb_roundtrip.json`).
+
+### 8.1 Pre-Stream Forward BCJ Pass
+
+Because the decoder applies inverse BCJ filters in a **deferred post-stream pass**
+(so cross-block LZ77 matches copy bytes before inverse BCJ runs), a conforming encoder
+must apply the **forward BCJ filters in a pre-stream pass** over all 512 KiB blocks
+(`block_len >= 64`) before running LZ77 matching across the transformed buffer.
+
+When both ARM64 and x86 filters are active on a block (`flags & 6 == 6`), the encoder
+runs **forward ARM64 first, then forward x86** (exact mirror of the decoder's inverse
+x86 first, then inverse ARM64).
+
+- **Forward ARM64 (`BL` + `ADRP`):**
+  - `BL` (`(w & 0xFC000000) == 0x94000000`): matches when `(w & 0x03800000)` is
+    `0x00000000` or `0x03800000` (exact same guard as inverse); replaces
+    `v24 = ((w & 0x00FFFFFF) + (pos >> 2)) & 0x00FFFFFF`, sign-extending bit 23 into
+    bits `[25:24]`. Because `(v24 + k - k) & 0xFFFFFF == v24` and the sign-extension
+    always produces top-3 bits `000` or `111`, forward and inverse are exact bijections.
+  - `ADRP` (`(w & 0x9F000000) == 0x90000000`): matches when `imm21`'s top 2 bits
+    `(w >> 22) & 3` are `0` or `3`; forms `r20 = ((w >> 29) & 3) | (((w >> 5) & 0x3FFFF) << 2)`,
+    adds `(pos >> 12)` modulo `2^20`, and packs `v20` into the decoder's linearized
+    bit layout (`immlo = (v20 >> 18) & 3`, `bit22 = (v20 >> 17) & 1`, `bit23 = bit22`,
+    `bits[21:5] = v20 & 0x1FFFF`). Exact bijection with Section 6.2.
+- **Forward x86 (`E8`/`E9`):**
+  - Scans `i = 0` while `i + 4 < block_len`. Whenever `buf[idx] in {0xE8, 0xE9}`:
+    reads `le32 = read_u32_le(buf, idx + 1)`. If `(le32 >> 24) in {0x00, 0xFF}`,
+    computes `v25 = (le32 + (idx + 1)) & 0x01FFFFFF` and writes big-endian bytes
+    `buf[idx+1] = (v25 >> 16) & 0xFF`, `buf[idx+2] = (v25 >> 8) & 0xFF`,
+    `buf[idx+3] = v25 & 0xFF`, `buf[idx+4] = 0xFF if (v25 & 0x01000000) else 0x00`.
+    Advances `i += 4` unconditionally on `0xE8`/`0xE9` (exact match with Section 6.1).
+
+### 8.2 Two-Pass Interleaved Adaptive rANS Encoding
+
+Because the 588 CDFs and 56 binary probabilities adapt **forward** during decoding
+while rANS encodes symbols in **reverse** (LIFO), each coded block is encoded in two
+passes:
+
+1. **Forward pass (model + symbol recording):**
+   - Snapshot `(model, reps, dfa_state, prev_block_len)` before the block so an
+     incompressible block can cleanly roll back and emit a raw block (`flags | 1`).
+   - Record the block-length delta (`nb = bypass(5)`, and if `nb > 0`, `bypass(nb)`),
+     plus the raw first byte (`bypass(8)`) if `dst_pos == 0`.
+   - Run LZ77 match finding (`rep0..rep3` + hash-chain fresh matches) through
+     `coded_end = block_end - 32`, recording each `(lane, op)` using the **pre-update**
+     CDF/probability snapshot and immediately advancing the model identically to the
+     decoder.
+2. **Backward pass (rANS emission):**
+   - Initialize all 8 lane states to `st[l] = 1 << 32` (`state >> 32 == 1` satisfies
+     the decoder's strict end-of-block invariant).
+   - Replay recorded `(lane, op)` entries in reverse order:
+     - **Bypass (`nb` bits, `val`):** if `st[l] >= (1 << (64 - nb))`, push
+       `(st[l] as u32)` to the reversed word buffer and `st[l] >>= 32`; then
+       `st[l] = (st[l] << nb) | val`.
+     - **Binary (`p` in `1..=16383`, `bit`):** `freq = p` (`start = 0`) for `bit == 0`,
+       `freq = 16384 - p` (`start = p`) for `bit == 1`. Renormalize while
+       `st[l] >= (freq << 50)` (pushing low `u32`, `st[l] >>= 32`), then
+       `st[l] = ((st[l] / freq) << 14) + (st[l] % freq) + start`.
+     - **16-ary CDF (`freq = hi - lo`, `start = lo`):** same renormalization threshold
+       `freq << 50` and update `((st[l] / freq) << 14) + (st[l] % freq) + start`.
+   - Pack lanes `7` down to `1` into lane `0` (reverse of the decoder's `1..=7` unpack):
+     for `i` in `7..=1`: split `st[i]` into `lo = st[i] as u32` and `hi_full = st[i] >> 32`
+     (`k = 63 - hi_full.leading_zeros()`, `hi = hi_full ^ (1 << k)`), then push bypass
+     `hi` (`k` bits), bypass `k` (`5` bits), and bypass `lo` (`32` bits) onto `st[0]`.
+   - Emit `st[0]` (little-endian `u64`), followed by the reversed `u32` word buffer,
+     followed by the uncoded 32-byte block tail (`block[block_len - 32..]`).
+   - If the resulting coded payload size is `>= block_len` (and not forced coded),
+     restore the pre-block model snapshot and emit a raw block (`flags | 1`) instead.
+
+### 8.3 Distance Decomposition & Length Ladder Encoding
+
+- **Distance decomposition (`1 <= dist <= 2^28`):**
+  - `u = dist - 1`. If `u < 256`: `cmd = 0`, `d1 = u >> 4`, `d2 = u & 15`, no bypass.
+  - Otherwise let `q = u >> 4` (`q >= 16`), `kk = floor(log2(q))` (`kk >= 4`),
+    `cmd = kk / 4` (`1..=6`), `d1 = ((kk & 3) << 2) | ((q >> (kk - 2)) - 4)`,
+    `bval = q & ((1 << (kk - 2)) - 1)` (`kk - 2` bypass bits), and `d2 = u & 15`.
+    This satisfies `dist = ((4 + (d1 & 3)) << (kk + 2)) + (bval << 4) + d2 + 1` identically.
+- **Length ladder (`v in 0..=330`):**
+  - `v <= 9`: `s1 = v`
+  - `10..=25`: `s1 = 10`, `esc10 = v - 10`
+  - `26..=73`: `s1 = (v - 26) / 16 + 11`, `rung2 = (v - 26) % 16`
+  - `74..=329`: `s1 = 14`, `esc14 = (v - 74) / 16`, `rung2 = (v - 74) % 16`
+  - `v == 330`: `s1 = 15`
+
+### 8.4 `pbzm` Container Encoding
+
+Write the 12-byte header (`"pbzm"` + `chunk_size` as `u64_be`). Split input into slices
+of `chunk_size` bytes (default 8 MiB); for each slice, encode with LZRAVEN, and if the
+compressed output is strictly smaller than the raw slice, emit `(unc_len, comp_len, comp)`,
+otherwise store raw `(unc_len, unc_len, raw_slice)`.

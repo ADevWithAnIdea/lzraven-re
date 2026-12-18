@@ -105,8 +105,8 @@ Every component of LZRAVEN was verified byte-for-byte against macOS 27.3 (Build
 | [`PROVENANCE.md`](PROVENANCE.md) | Auditable clean-room provenance record & verification summary |
 | [`SOURCES.md`](SOURCES.md) | Durable external resource attribution log |
 | [`oracle/`](oracle/) | Minimal C/Python black-box oracle wrapper around public `<compression.h>` (`0xD05`) + rANS probe craftsman |
-| [`experiments/`](experiments/) | Progressive black-box probe scripts (Stages 0 through 7) |
-| [`results/`](results/) | Captured JSON verification reports (`stage0_header.json`, `stage3_dfa.json`, `stage7_ota_pbzm_e2e.json`, `MANIFEST.json`) |
+| [`experiments/`](experiments/) | Progressive black-box probe scripts (Stages 0 through 8) |
+| [`results/`](results/) | Captured JSON verification reports (`stage0_header.json`, `stage3_dfa.json`, `stage7_ota_pbzm_e2e.json`, `stage8_ota_100mb_roundtrip.json`, `MANIFEST.json`) |
 
 ---
 
@@ -141,6 +141,9 @@ python3 experiments/stage4d_edge_cases_and_pbzm.py
 
 # Stage 7: End-to-end live macOS 27.3 pbzm OTA decompression + AID48 SHA-256 verification
 python3 experiments/stage7_ota_pbzm_e2e.py
+
+# Stage 8: 128 MiB live macOS 27.3 pbzm OTA bidirectional roundtrip (Apple <-> Rust & pbzm re-encode)
+python3 experiments/stage8_ota_100mb_roundtrip.py
 ```
 
 ---

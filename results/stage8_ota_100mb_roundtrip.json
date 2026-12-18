@@ -1,0 +1,530 @@
+{
+  "ota_url": "https://updates.cdn-apple.com/2026FallFCS/4f6f8d37-5331-4804-ac1c-7d5c26c2a8b4/com_apple_MobileAsset_MacSoftwareUpdate/0c9d0b6968cd148c7b2ce8bf7e554e47e09d4d38.zip",
+  "chunks_tested": [
+    {
+      "payload": "payload.000",
+      "chunk_index": 0,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 412428,
+      "apple_ratio": 20.34,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000"
+      ],
+      "rust_compressed_bytes": 434604,
+      "rust_ratio": 19.302,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000"
+      ],
+      "rust_decode_ms": 23.2,
+      "apple_decode_ms": 9.6,
+      "rust_encode_ms": 68.1,
+      "plaintext_sha256": "ce4e6419368ac23775021c2d7a5a931ec6622ac77c07b12ef5f50f6115e9da87",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": true
+    },
+    {
+      "payload": "payload.000",
+      "chunk_index": 2,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 399628,
+      "apple_ratio": 20.991,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000"
+      ],
+      "rust_compressed_bytes": 419096,
+      "rust_ratio": 20.016,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000"
+      ],
+      "rust_decode_ms": 9.7,
+      "apple_decode_ms": 5.8,
+      "rust_encode_ms": 60.1,
+      "plaintext_sha256": "a7adfea7bb2fe1759f62d6f06fd6156896afb042186ceb175683140a30f283be",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.004",
+      "chunk_index": 1,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 3466564,
+      "apple_ratio": 2.42,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000"
+      ],
+      "rust_compressed_bytes": 3917616,
+      "rust_ratio": 2.141,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000"
+      ],
+      "rust_decode_ms": 71.5,
+      "apple_decode_ms": 30.9,
+      "rust_encode_ms": 848.5,
+      "plaintext_sha256": "7cfa515979d92c1aedcf13520c2d36a43ea175a60062fb78013ec03654b45ce2",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.004",
+      "chunk_index": 3,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 3287000,
+      "apple_ratio": 2.552,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000"
+      ],
+      "rust_compressed_bytes": 3708648,
+      "rust_ratio": 2.262,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000"
+      ],
+      "rust_decode_ms": 66.3,
+      "apple_decode_ms": 29.9,
+      "rust_encode_ms": 783.8,
+      "plaintext_sha256": "06c9ffdb5210decad2beec069cd350cc702bb7b2afda6d97691a9f2af508a3a5",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": true
+    },
+    {
+      "payload": "payload.006",
+      "chunk_index": 2,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 8388608,
+      "apple_ratio": 1.0,
+      "apple_is_lzraven": false,
+      "apple_blocks": 0,
+      "apple_unique_flags": [],
+      "rust_compressed_bytes": 8388684,
+      "rust_ratio": 1.0,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x001"
+      ],
+      "rust_decode_ms": 3.1,
+      "apple_decode_ms": 0.0,
+      "rust_encode_ms": 2575.6,
+      "plaintext_sha256": "eecbbc1baa61f892d85a5ded9261e7544cf2c9e1a9ee729b69f4d5b333477b37",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.009",
+      "chunk_index": 2,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 2843516,
+      "apple_ratio": 2.95,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000"
+      ],
+      "rust_compressed_bytes": 3236060,
+      "rust_ratio": 2.592,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000"
+      ],
+      "rust_decode_ms": 92.1,
+      "apple_decode_ms": 26.7,
+      "rust_encode_ms": 626.8,
+      "plaintext_sha256": "28ede7d4403742d73b1b72a790e44d8f106d83b9757d7fd42dfd7d763261dc0c",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.012",
+      "chunk_index": 1,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 1827544,
+      "apple_ratio": 4.59,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000",
+        "0x802"
+      ],
+      "rust_compressed_bytes": 2103564,
+      "rust_ratio": 3.988,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000",
+        "0x802",
+        "0xc02"
+      ],
+      "rust_decode_ms": 44.6,
+      "apple_decode_ms": 21.9,
+      "rust_encode_ms": 555.3,
+      "plaintext_sha256": "a64584bd4eddcfd619fb8136014e12ec25eb551b820f654166015996e19a1bc0",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": true
+    },
+    {
+      "payload": "payload.012",
+      "chunk_index": 3,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 2137536,
+      "apple_ratio": 3.924,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000",
+        "0x004",
+        "0x802"
+      ],
+      "rust_compressed_bytes": 2415708,
+      "rust_ratio": 3.473,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000",
+        "0x002",
+        "0x004",
+        "0x802",
+        "0xc02"
+      ],
+      "rust_decode_ms": 48.8,
+      "apple_decode_ms": 24.5,
+      "rust_encode_ms": 612.0,
+      "plaintext_sha256": "344b905d4a1b80b47b40bba0220749d63fab27ee0e2c221b19ae9e8b34c62508",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": true
+    },
+    {
+      "payload": "payload.021",
+      "chunk_index": 1,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 2162336,
+      "apple_ratio": 3.879,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000",
+        "0x002",
+        "0x402",
+        "0xc02"
+      ],
+      "rust_compressed_bytes": 2330004,
+      "rust_ratio": 3.6,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000",
+        "0x002",
+        "0x402",
+        "0xc02"
+      ],
+      "rust_decode_ms": 43.1,
+      "apple_decode_ms": 19.6,
+      "rust_encode_ms": 403.5,
+      "plaintext_sha256": "3c52c32ae85fcc801ed39b6fd7a6583ad0b719d7e157ed6af3b7bdaf47855993",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.021",
+      "chunk_index": 3,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 2568104,
+      "apple_ratio": 3.266,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000",
+        "0x002",
+        "0x402",
+        "0xc02"
+      ],
+      "rust_compressed_bytes": 2726696,
+      "rust_ratio": 3.076,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000",
+        "0x002",
+        "0x402",
+        "0xc02"
+      ],
+      "rust_decode_ms": 52.8,
+      "apple_decode_ms": 21.4,
+      "rust_encode_ms": 595.2,
+      "plaintext_sha256": "67e4ceea3433da7206d1741a439191b674236e39eb04337ae70e375b1070beaf",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.024",
+      "chunk_index": 2,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 1578416,
+      "apple_ratio": 5.315,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000",
+        "0x002",
+        "0x004",
+        "0x006",
+        "0x402",
+        "0xc02"
+      ],
+      "rust_compressed_bytes": 1779456,
+      "rust_ratio": 4.714,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000",
+        "0x402",
+        "0xc02"
+      ],
+      "rust_decode_ms": 34.4,
+      "apple_decode_ms": 15.6,
+      "rust_encode_ms": 294.7,
+      "plaintext_sha256": "21e7caee0749ae47f55a5f058235fdc8486c80616fcc6b85170ce624b7c445bf",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.024",
+      "chunk_index": 3,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 1889000,
+      "apple_ratio": 4.441,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000",
+        "0x002",
+        "0x402",
+        "0x802",
+        "0xc02"
+      ],
+      "rust_compressed_bytes": 2082804,
+      "rust_ratio": 4.028,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000",
+        "0x002",
+        "0x402",
+        "0x802",
+        "0xc02"
+      ],
+      "rust_decode_ms": 39.6,
+      "apple_decode_ms": 17.8,
+      "rust_encode_ms": 398.8,
+      "plaintext_sha256": "3b6768a89d86da8986b8fd1750ca27c474ad329ac8ad66b4048dc60be7021b36",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.025",
+      "chunk_index": 1,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 639108,
+      "apple_ratio": 13.125,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000",
+        "0x402",
+        "0x802"
+      ],
+      "rust_compressed_bytes": 673000,
+      "rust_ratio": 12.464,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000"
+      ],
+      "rust_decode_ms": 14.0,
+      "apple_decode_ms": 6.3,
+      "rust_encode_ms": 74.0,
+      "plaintext_sha256": "98af651431deee07888c8049d66a112ed3f185a8ae752832bc55cfd48d080157",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.025",
+      "chunk_index": 3,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 1221964,
+      "apple_ratio": 6.865,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000",
+        "0x002"
+      ],
+      "rust_compressed_bytes": 1349336,
+      "rust_ratio": 6.217,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000"
+      ],
+      "rust_decode_ms": 25.0,
+      "apple_decode_ms": 11.6,
+      "rust_encode_ms": 214.1,
+      "plaintext_sha256": "a47a4a5e674f6e540d083a24cdbd6c53c6f6dcb160d2a2dff7fda69eb6a4977d",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.026",
+      "chunk_index": 2,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 2506676,
+      "apple_ratio": 3.347,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000"
+      ],
+      "rust_compressed_bytes": 2562136,
+      "rust_ratio": 3.274,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000"
+      ],
+      "rust_decode_ms": 44.7,
+      "apple_decode_ms": 17.4,
+      "rust_encode_ms": 474.7,
+      "plaintext_sha256": "411aef42702b347cc9f6e3de2ee80a50932ea4976fc711acdd96fb997f5cc99d",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    },
+    {
+      "payload": "payload.027",
+      "chunk_index": 2,
+      "uncompressed_bytes": 8388608,
+      "apple_compressed_bytes": 1669480,
+      "apple_ratio": 5.025,
+      "apple_is_lzraven": true,
+      "apple_blocks": 16,
+      "apple_unique_flags": [
+        "0x000"
+      ],
+      "rust_compressed_bytes": 1733104,
+      "rust_ratio": 4.84,
+      "rust_blocks": 16,
+      "rust_unique_flags": [
+        "0x000"
+      ],
+      "rust_decode_ms": 30.7,
+      "apple_decode_ms": 13.1,
+      "rust_encode_ms": 252.1,
+      "plaintext_sha256": "86e607ffbd803a3039d088ec14da5b75a968a2a03d1141c3e98d1b19db44c8aa",
+      "apple_to_rust_parity": true,
+      "rust_to_apple_parity": true,
+      "rust_to_rust_parity": true,
+      "pbzm_container_roundtrip": false
+    }
+  ],
+  "pbzm_reencode_tests": [
+    {
+      "payload": "payload.000",
+      "source_chunk_index": 0,
+      "uncompressed_bytes": 8388608,
+      "pbzm_bytes": 440548,
+      "sub_chunks": 4,
+      "apple_oracle_verified": true,
+      "rust_cli_verified": true
+    },
+    {
+      "payload": "payload.004",
+      "source_chunk_index": 3,
+      "uncompressed_bytes": 8388608,
+      "pbzm_bytes": 3780564,
+      "sub_chunks": 4,
+      "apple_oracle_verified": true,
+      "rust_cli_verified": true
+    },
+    {
+      "payload": "payload.012",
+      "source_chunk_index": 1,
+      "uncompressed_bytes": 8388608,
+      "pbzm_bytes": 2160588,
+      "sub_chunks": 4,
+      "apple_oracle_verified": true,
+      "rust_cli_verified": true
+    },
+    {
+      "payload": "payload.012",
+      "source_chunk_index": 3,
+      "uncompressed_bytes": 8388608,
+      "pbzm_bytes": 2431468,
+      "sub_chunks": 4,
+      "apple_oracle_verified": true,
+      "rust_cli_verified": true
+    }
+  ],
+  "totals": {
+    "chunks_count": 16,
+    "distinct_payload_buckets": 10,
+    "total_uncompressed_bytes": 134217728,
+    "total_uncompressed_mib": 128.0,
+    "total_apple_compressed_bytes": 36997908,
+    "total_apple_ratio": 3.628,
+    "total_rust_compressed_bytes": 39860516,
+    "total_rust_ratio": 3.367,
+    "total_apple_blocks": 240,
+    "total_rust_blocks": 256,
+    "all_apple_flags_observed": [
+      "0x000",
+      "0x002",
+      "0x004",
+      "0x006",
+      "0x402",
+      "0x802",
+      "0xc02"
+    ],
+    "all_rust_flags_observed": [
+      "0x000",
+      "0x001",
+      "0x002",
+      "0x004",
+      "0x402",
+      "0x802",
+      "0xc02"
+    ],
+    "pbzm_containers_verified": 4,
+    "all_apple_to_rust_exact_match": true,
+    "all_rust_to_apple_exact_match": true,
+    "all_rust_to_rust_exact_match": true
+  }
+}

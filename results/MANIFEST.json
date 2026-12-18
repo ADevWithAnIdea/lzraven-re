@@ -1,7 +1,5 @@
 {
-  "description": "SHA-256 evidence manifest for clean-room LZRAVEN (0xD05) & pbzm RE archive",
-  "macos_oracle": "macOS 27.3 (26C5035r) public <compression.h> COMPRESSION_LZRAVEN (0xD05)",
-  "apple_binaries_inspected": 0,
+  "file_count": 42,
   "files": [
     {
       "path": ".gitignore",
@@ -15,13 +13,13 @@
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 5112,
-      "sha256": "67ca3122bf34b93c5ce820252dc14e44b49f4d9f142e9f5b2acde4e599b11529"
+      "bytes": 6799,
+      "sha256": "7056b23f9f7baca3a00b52210c151b3c241c91053d1fbc98bde6ad8ecaead78a"
     },
     {
       "path": "README.md",
-      "bytes": 8203,
-      "sha256": "b615b78669a54db8ec2014e355063e1cfd9f40ed9224d085e36fb72669cabf3a"
+      "bytes": 8391,
+      "sha256": "1008d8680f1d57b4398fa64433cd884ceeac1b7a3869a690029013f172d93ba2"
     },
     {
       "path": "SOURCES.md",
@@ -30,8 +28,8 @@
     },
     {
       "path": "docs/FORMAT.md",
-      "bytes": 12824,
-      "sha256": "21e22b0dfc7249b50eaaaa9e4032364602d45dd0c5b5ff579cc77cfd6c556175"
+      "bytes": 18645,
+      "sha256": "172f8e6c2a2397052380042f706e5f1426d5d05a89642cba9ba44afc8d081f2e"
     },
     {
       "path": "experiments/stage0_header.py",
@@ -174,6 +172,11 @@
       "sha256": "84bc6f6fcdb0b3343daaeb88c076b7b4b3879bcf16bae06f9d8aedd4ca82df64"
     },
     {
+      "path": "experiments/stage8_ota_100mb_roundtrip.py",
+      "bytes": 16105,
+      "sha256": "81e4efddd0e59b0a06af485fe2ad30981ba6cec49057776b809e6cd9bd9c38b6"
+    },
+    {
       "path": "oracle/oracle.c",
       "bytes": 1226,
       "sha256": "0f8714c489838bfade47fb349e09cb3cd393d535e3c6041b7dfb2bda80c5b219"
@@ -202,6 +205,11 @@
       "path": "results/stage7_ota_pbzm_e2e.json",
       "bytes": 2231,
       "sha256": "471bb6bfec01569756e46fa9140fd267fcb956df71d1759fe6397114d59f97a0"
+    },
+    {
+      "path": "results/stage8_ota_100mb_roundtrip.json",
+      "bytes": 14888,
+      "sha256": "6178fc86cf0fc918ae3a44bc1a466422fdc6349de5772493c00d073f80be75c8"
     }
   ]
 }

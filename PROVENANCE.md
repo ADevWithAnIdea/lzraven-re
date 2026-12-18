@@ -64,16 +64,38 @@ was derived through deterministic black-box experiments calling only Apple's pub
    bit-exact inverse filters, verified on self-compiled linked ARM64 and x86-64
    dylibs.
 
-5. **Differential, Fuzz, and Live macOS 27.3 OTA Verification (Stages 5–7):**
-   - `liblzraven-rs` passed 100% of unit tests, 2,000 adversarial random/malformed
-     fuzz inputs (zero panics), 400+ randomized differential corpus inputs, 300
-     single-bit-flip differential checks (`weaker = 0`), multi-block ARM64 (phases
-     `0..3`), x86-64, and `0x006` mixed binaries.
-   - Live HTTP-Range end-to-end verification against Apple's public macOS 27.3 OTA
-     ZIP decompressed 6 real `pbzm` chunks (42.50 MB plaintext) with 100%
-     byte-for-byte parity against macOS `libcompression` and compiled the extracted
-     `AID48` speaker tunings via `beatdrop.py` to all 3 exact expected SHA-256
-     digests.
+5. **Bidirectional Differential, Fuzz, and Live macOS 27.3 OTA Verification (Stages 5–8):**
+   - `liblzraven-rs` implements both a clean-room decoder and a full 2-pass adaptive
+     rANS + LZ77 + pre-stream forward BCJ encoder and `pbzm` container writer.
+   - Bidirectional differential tests (`tests/oracle_differential.rs`) verify all three
+     roundtrip directions (**Apple → Rust**, **Rust → Apple**, and **Rust → Rust**)
+     across:
+     - 2,049 exhaustive small sizes (`0..=2048`) + 19 block/dictionary boundaries up
+       to 8 MiB
+     - Targeted grammar stress vectors covering all 4 `lam` states, `rep0..rep3` LRU
+       rotations, all length ladder rungs (`0..=330`, saturated 332/348), distance
+       classes `0..=5` (including a 17 MiB class-5 stream accepted by Apple's decoder),
+       `coded ↔ raw` multi-block transitions, and 64 KiB small-dictionary wraparound
+     - All BCJ filter modes (`0x002`, `0x402`, `0x802`, `0xC02`, `0x004`, `0x006` +
+       `0x406`/`0x806`/`0xC06`, raw+BCJ `0x003`/`0x403`/`0x005`/`0x007`/`0xC07`, and
+       x86 `E8`/`E9` boundary torture)
+     - 32 local open-source corpus files (compiled ARM64 binaries, Rust/C/Python
+       sources, JSON, text)
+     - 3,000 randomized bidirectional differential fuzz inputs + 1,000 stream
+       corruptions (`weaker = 0`) + 2,000 adversarial random/malformed unit inputs
+   - Live HTTP-Range verification against Apple's public macOS 27.3 OTA ZIP:
+     - **Stage 7 (`results/stage7_ota_pbzm_e2e.json`):** decompressed `payload.000`
+       and located/decompressed `System/Library/Audio/Tunings/AID48/` (42.50 MB total)
+       with 100% parity against macOS `libcompression`, compiling via `beatdrop.py`
+       to all 3 exact expected SHA-256 digests.
+     - **Stage 8 (`results/stage8_ota_100mb_roundtrip.json`):** sampled 16 diverse
+       `pbzm` chunks spanning all 10 OTA payload buckets (**128.00 MiB** plaintext,
+       240 Apple blocks exercising every production flag `0x000`, `0x002`, `0x004`,
+       `0x006`, `0x402`, `0x802`, `0xc02` plus raw `pbzm` storage). Achieved 100%
+       byte-for-byte parity in all three directions (Apple OTA → Rust vs Apple,
+       Rust re-encode → Apple, Rust re-encode → Rust, and 4 multi-chunk `pbzm`
+       containers re-encoded by Rust and verified by Apple's decoder), with aggregate
+       compression ratio `3.367x` (Rust) vs `3.628x` (Apple).
 
 ## 3. Strict Exclusions Enforced
 
